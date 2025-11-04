@@ -9,6 +9,7 @@ struct ContentView: View {
     var body: some View {
         NavigationView {
             VStack {
+                //stuff
                 List {
                     Text("Cafe Menu")
                     Section {
