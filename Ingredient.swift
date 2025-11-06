@@ -12,7 +12,7 @@ import SwiftData
 class Ingredient: Identifiable {
     var name: String
     var indCalories: Int
-    //var id = UUID()
+    var id = UUID()
     var price: Double
     var isOn: Bool
 

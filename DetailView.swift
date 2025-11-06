@@ -35,9 +35,12 @@ struct DetailView: View {
                 
                 Button("Add one to cart") {
                     am += 1
-                    withAnimation(.spring(duration: 2)){
-                        huh = huh + .degrees(360)
-                    }
+                    
+                        withAnimation(.spring(duration: 2)){
+                            huh = huh + .degrees(360)
+                        }
+                   
+                    
                     
                     cart.append(food)
                     check()

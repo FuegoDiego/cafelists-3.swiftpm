@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct CartView: View {
     @Binding var foodItems: [Item]
@@ -14,6 +15,8 @@ struct CartView: View {
     @State var foodsWanted: [String] = []
     @Binding var cart: [Item]
     @State var a = 0
+    @Environment(\.modelContext) var context
+    @Query var qItems: [Item]
     var body: some View {
         VStack {
             Text("Total Price")
@@ -21,16 +24,17 @@ struct CartView: View {
             Text("$\(totalPrice, specifier: "%.2f")")
             //Text("\(foodItems[1].amount)")
             List{
-                ForEach(0..<cart.count, id: \.self){ i in
+                //Text(cmn())
+                ForEach(qItems){ item in
                     
                     HStack {
                         VStack {
-                            Text(cart[i].name)
+                            Text(item.name)
                             //Text("Amount: \(foodItems[wht(index:i)].amount)")
                                 //.font(.caption)
                             
                         }
-                        Text("$\( cart[i].price, specifier: "%.2f")")
+                        Text("$\(item.price, specifier: "%.2f")")
                             //.onAppear(){
                                 //wht()
                             //}
@@ -38,6 +42,9 @@ struct CartView: View {
                     
                 }
                 .onDelete(perform: removeIng)
+                
+                    
+                
             }
         }
         .onAppear(){
@@ -58,6 +65,16 @@ struct CartView: View {
     func removeIng(at offsets: IndexSet) {
         //foodsWanted.remove(atOffsets: offsets)
         cart.remove(atOffsets: offsets)
+        for index in offsets{
+            let item = qItems[index]
+            context.delete(item)
+            for i in 0..<qItems.count{
+                //totalPrice -= cart[wht(index: i)].price
+            }
+                
+            
+        }
+        
     }
     func wht(index: Int)-> Int{
         var b = 0
@@ -68,6 +85,9 @@ struct CartView: View {
         }
         return b
     }
+    /*func cmn()-> String{
+       return "hi"
+    }*/
 }
 
 #Preview {
